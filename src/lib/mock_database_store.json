@@ -1,0 +1,82 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Phone Cases",
+      "image_key": "phone-cases.png",
+      "created_at": "2026-07-03T15:06:10.685Z"
+    },
+    {
+      "id": "cat-2",
+      "name": "Posters",
+      "image_key": "posters.png",
+      "created_at": "2026-07-03T15:06:10.685Z"
+    },
+    {
+      "id": "cat-3",
+      "name": "Tempered Glass",
+      "image_key": "tempered-glass.png",
+      "created_at": "2026-07-03T15:06:10.685Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "category_id": "cat-1",
+      "name": "Geometric Pattern Phone Case",
+      "description": "Sleek geometric lines with military-grade drop protection. Designed to keep your phone looking sharp and safe.",
+      "price": 699,
+      "mrp": 1299,
+      "image_key": "geometric-case.png",
+      "brand": "Apple",
+      "is_hero": 1,
+      "hero_title": "Style Meets Ultimate Protection",
+      "hero_subtitle": "Military-grade drop-tested geometric cases for iPhone.",
+      "created_at": "2026-07-03T15:04:30.685Z"
+    },
+    {
+      "id": "prod-2",
+      "category_id": "cat-1",
+      "name": "Sunset Orange Phone Case",
+      "description": "Vibrant liquid silicone case with a soft microfiber lining. Sleek profile with excellent grip.",
+      "price": 599,
+      "mrp": 999,
+      "image_key": "orange-case.png",
+      "brand": "Samsung",
+      "is_hero": 0,
+      "hero_title": "",
+      "hero_subtitle": "",
+      "created_at": "2026-07-03T15:02:50.685Z"
+    },
+    {
+      "id": "prod-3",
+      "category_id": "cat-2",
+      "name": "Nebula Abstract Art Poster",
+      "description": "Deep space nebula abstract design printed on 220 GSM archival-grade matte paper. Perfect for modern home aesthetics.",
+      "price": 399,
+      "mrp": 799,
+      "image_key": "poster.png",
+      "brand": null,
+      "is_hero": 1,
+      "hero_title": "Nebula Space Abstract Art",
+      "hero_subtitle": "Vibrant high-fidelity cosmic wall art for your room.",
+      "created_at": "2026-07-03T15:01:10.685Z"
+    },
+    {
+      "id": "prod-4",
+      "category_id": "cat-3",
+      "name": "9H Ultra-Clear Tempered Glass",
+      "description": "Premium double-tempered glass protector. 9H hardness, oil-resistant coating, and bubble-free installation.",
+      "price": 299,
+      "mrp": 599,
+      "image_key": "tempered-glass.png",
+      "brand": "Apple",
+      "is_hero": 1,
+      "hero_title": "9H Glass Shield",
+      "hero_subtitle": "Flawless touch sensitivity and ultimate screen safety.",
+      "created_at": "2026-07-03T14:59:30.685Z"
+    }
+  ],
+  "users": [],
+  "uploads": {}
+}

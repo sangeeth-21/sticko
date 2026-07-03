@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { mockDb } from '@/lib/mockDb';
 
 export async function POST(req: Request) {
   try {
@@ -10,24 +10,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Missing uid or email' }, { status: 400 });
     }
 
-    let db;
-    try {
-      const { env } = await getCloudflareContext();
-      db = env?.DB;
-    } catch (e) {
-      // Fallback for local development if context is unavailable
-      db = (process.env as any).DB || globalThis.process?.env?.DB;
-    }
-
-    if (!db) {
-       console.error("D1 database binding not found!");
-       return NextResponse.json({ error: 'Database not bound' }, { status: 500 });
-    }
-
-    // Insert or ignore user
-    await db.prepare('INSERT OR IGNORE INTO users (id, email) VALUES (?1, ?2)')
-      .bind(uid, email)
-      .run();
+    mockDb.addUser(uid, email);
 
     return NextResponse.json({ success: true });
   } catch (err: any) {

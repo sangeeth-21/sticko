@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getCloudflareContext } from '@opennextjs/cloudflare';
+import { mockDb } from '@/lib/mockDb';
 
 export async function GET(req: Request) {
   try {
@@ -9,54 +9,32 @@ export async function GET(req: Request) {
     const hero = searchParams.get('hero');
     const id = searchParams.get('id');
 
-    let db;
-    try {
-      const { env } = await getCloudflareContext();
-      db = env?.DB;
-    } catch {
-      db = (process.env as any).DB || globalThis.process?.env?.DB;
-    }
-    
-    if (!db) return NextResponse.json({ error: 'DB not bound' }, { status: 500 });
-
     if (id) {
-      const product = await db.prepare(`
-        SELECT p.*, c.name as category_name 
-        FROM products p 
-        LEFT JOIN categories c ON p.category_id = c.id 
-        WHERE p.id = ?1
-      `).bind(id).first();
-      
-      if (!product) return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+      const product = mockDb.getProductById(id);
+      if (!product) {
+        return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+      }
       return NextResponse.json(product);
     }
 
-    let query = `
-      SELECT p.*, c.name as category_name 
-      FROM products p 
-      LEFT JOIN categories c ON p.category_id = c.id 
-      WHERE 1=1
-    `;
-    let params: string[] = [];
+    let products = mockDb.getProducts();
 
     if (category) {
-      query += ` AND c.name = ?${params.length + 1} `;
-      params.push(category);
+      products = products.filter(p => p.category_name?.toLowerCase() === category.toLowerCase());
     }
 
     if (brand) {
-      query += ` AND p.brand = ?${params.length + 1} `;
-      params.push(brand);
+      products = products.filter(p => p.brand?.toLowerCase() === brand.toLowerCase());
     }
 
     if (hero === 'true') {
-      query += ` AND p.is_hero = 1 `;
+      products = products.filter(p => p.is_hero === 1);
     }
 
-    query += ' ORDER BY p.created_at DESC ';
+    // Sort by created_at descending
+    products.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
-    const { results } = await db.prepare(query).bind(...params).all();
-    return NextResponse.json(results);
+    return NextResponse.json(products);
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

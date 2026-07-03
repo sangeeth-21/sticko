@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getCloudflareContext } from '@opennextjs/cloudflare';
+import { mockDb } from '@/lib/mockDb';
 
 export async function POST(req: Request) {
   try {
@@ -9,23 +9,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'No image provided' }, { status: 400 });
     }
 
-    let kv;
-    try {
-      const { env } = await getCloudflareContext();
-      kv = env?.UPLOADS;
-    } catch {
-      kv = (process.env as any).UPLOADS || globalThis.process?.env?.UPLOADS;
-    }
-
-    if (!kv) {
-       return NextResponse.json({ error: 'KV Namespace not bound' }, { status: 500 });
-    }
-
     const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const base64Data = buffer.toString('base64');
+    
     const fileExtension = file.name.split('.').pop() || 'png';
     const key = `${crypto.randomUUID()}.${fileExtension}`;
-    
-    await kv.put(key, arrayBuffer);
+    const contentType = file.type || 'image/png';
+
+    mockDb.addUpload(key, base64Data, contentType);
 
     return NextResponse.json({ key });
   } catch (error: any) {

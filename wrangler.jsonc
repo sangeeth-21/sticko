@@ -47,7 +47,7 @@
 		{
 			"binding": "UPLOADS",
 			"id": "82a57970b9d642d09a95e5c0f1036529",
-			"remote": true
+			"remote": false
 		}
 	]
 }
